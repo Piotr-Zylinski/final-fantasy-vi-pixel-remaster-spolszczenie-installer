@@ -3,7 +3,7 @@
 ;  Autor: Piopal (Piotr-Zylinski). Kod na licencji MIT.
 ;  Wariant angielski: spolszczenie zastępuje język English gry.
 ;  Kompilacja: "C:\Program Files\Inno Setup 7\ISCC.exe" FF6PR_Instalator.iss
-;  (obok skryptu folder "pliki" z 11 plikami spolszczenia - patrz README).
+;  (obok skryptu folder "pliki" z 12 plikami spolszczenia - patrz README).
 ;  Zapisz jako UTF-8 z BOM.
 ; =====================================================================
 
@@ -16,7 +16,8 @@
 #define MissBundle    "miss_sprite_assets_all_bfad4e62c8010fe65066042f5e85ad90.bundle"
 #define HitBundle     "hit_sprite_assets_all_6380dd1917bb4b39bda7a83852ce0447.bundle"
 #define EndBundle     "ending_sprite_assets_all_bcbfbc2f03f047f5870d983f52fcd029.bundle"
-#define ModVersion    "1.0"
+#define RollBundle    "end_roll_assets_all_6d585b5044e063cc64a6f1c5f3f1b887.bundle"
+#define ModVersion    "1.1"
 #define Prefix        "FF6PR"
 
 [Setup]
@@ -67,6 +68,7 @@ Source: "pliki\StandaloneWindows64\{#TextBundle}"; DestDir: "{app}\{#DataDir}\St
 Source: "pliki\StandaloneWindows64\{#MissBundle}"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa\StandaloneWindows64"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\StandaloneWindows64\{#HitBundle}"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa\StandaloneWindows64"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\StandaloneWindows64\{#EndBundle}"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa\StandaloneWindows64"; Flags: ignoreversion uninsneveruninstall
+Source: "pliki\StandaloneWindows64\{#RollBundle}"; DestDir: "{app}\{#DataDir}\StreamingAssets\aa\StandaloneWindows64"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\font_de.bundle"; DestDir: "{app}\{#DataDir}\StreamingAssets"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\font_en.bundle"; DestDir: "{app}\{#DataDir}\StreamingAssets"; Flags: ignoreversion uninsneveruninstall
 Source: "pliki\font_es.bundle"; DestDir: "{app}\{#DataDir}\StreamingAssets"; Flags: ignoreversion uninsneveruninstall
@@ -91,18 +93,19 @@ var
   SA: String;
 begin
   SA := '{#DataDir}\StreamingAssets\';
-  SetArrayLength(Result, 11);
+  SetArrayLength(Result, 12);
   Result[0] := SA + 'aa\catalog.json';
   Result[1] := SA + 'aa\StandaloneWindows64\{#TextBundle}';
   Result[2] := SA + 'aa\StandaloneWindows64\{#MissBundle}';
   Result[3] := SA + 'aa\StandaloneWindows64\{#HitBundle}';
   Result[4] := SA + 'aa\StandaloneWindows64\{#EndBundle}';
-  Result[5] := SA + 'font_de.bundle';
-  Result[6] := SA + 'font_en.bundle';
-  Result[7] := SA + 'font_es.bundle';
-  Result[8] := SA + 'font_fr.bundle';
-  Result[9] := SA + 'font_it.bundle';
-  Result[10] := SA + 'font_pt.bundle';
+  Result[5] := SA + 'aa\StandaloneWindows64\{#RollBundle}';
+  Result[6] := SA + 'font_de.bundle';
+  Result[7] := SA + 'font_en.bundle';
+  Result[8] := SA + 'font_es.bundle';
+  Result[9] := SA + 'font_fr.bundle';
+  Result[10] := SA + 'font_it.bundle';
+  Result[11] := SA + 'font_pt.bundle';
 end;
 
 { ---------- wykrywanie folderu gry ---------- }
