@@ -2,6 +2,7 @@
 ;  FINAL FANTASY VI Pixel Remaster - Spolszczenie (instalator Inno Setup 7)
 ;  Autor: Piopal (Piotr-Zylinski). Kod na licencji MIT.
 ;  Wariant angielski: spolszczenie zastępuje język English gry.
+;  Aktualizuje wersje 1.0 i 1.1 bez odinstalowywania.
 ;  Kompilacja: "C:\Program Files\Inno Setup 7\ISCC.exe" FF6PR_Instalator.iss
 ;  (obok skryptu folder "pliki" z 12 plikami spolszczenia - patrz README).
 ;  Zapisz jako UTF-8 z BOM.
@@ -17,7 +18,7 @@
 #define HitBundle     "hit_sprite_assets_all_6380dd1917bb4b39bda7a83852ce0447.bundle"
 #define EndBundle     "ending_sprite_assets_all_bcbfbc2f03f047f5870d983f52fcd029.bundle"
 #define RollBundle    "end_roll_assets_all_6d585b5044e063cc64a6f1c5f3f1b887.bundle"
-#define ModVersion    "1.1"
+#define ModVersion    "1.2"
 #define Prefix        "FF6PR"
 
 [Setup]
@@ -251,10 +252,22 @@ begin
   ScanButton.OnClick := @ScanButtonClick;
 end;
 
-{ ---------- walidacja folderu i ponowna instalacja ---------- }
+{ ---------- wersja zainstalowanego spolszczenia (wpis deinstalatora Inno) ---------- }
+function InstalledVersion(): String;
+var
+  Key: String;
+begin
+  Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#Prefix}_Spolszczenie_PL_is1';
+  Result := '';
+  if not RegQueryStringValue(HKLM64, Key, 'DisplayVersion', Result) then
+    if not RegQueryStringValue(HKLM32, Key, 'DisplayVersion', Result) then
+      Result := '';
+end;
+
+{ ---------- walidacja folderu, aktualizacja i ponowna instalacja ---------- }
 function NextButtonClick(CurPageID: Integer): Boolean;
 var
-  Dir: String;
+  Dir, Ver: String;
 begin
   Result := True;
   if CurPageID = wpSelectDir then
@@ -269,9 +282,15 @@ begin
       Exit;
     end;
     if FileExists(AddBackslash(Dir) + '{#DataDir}\StreamingAssets\aa\catalog.json.bak') then
-      if MsgBox('Spolszczenie zostało już zainstalowane w tej lokalizacji.' + #13#10 +
+    begin
+      Ver := InstalledVersion();
+      if (Ver <> '') and (Ver <> '{#ModVersion}') then
+        MsgBox('Wykryto spolszczenie w wersji ' + Ver + '.' + #13#10 +
+               'Zostanie zaktualizowane do wersji {#ModVersion}; kopie oryginalnych plików gry zostaną zachowane.', mbInformation, MB_OK)
+      else if MsgBox('Spolszczenie zostało już zainstalowane w tej lokalizacji.' + #13#10 +
                 'Czy chcesz zainstalować je ponownie?', mbConfirmation, MB_YESNO) = IDNO then
-        Result := False;
+          Result := False;
+    end;
   end;
 end;
 
